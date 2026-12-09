@@ -3,11 +3,20 @@
   "title": "What does a GitHub Actions lockfile fix in your agent's workflows?",
   "article": "https://fullstack.school/github-actions-lockfile/",
   "measured": {
-    "on": "9 Dec 2026, zizmor 1.33.1, gh-actions-lock v0.5.1, five workflows by Claude Code (Opus 5.5); moved-tag runs on GitHub-hosted ubuntu-latest",
+    "on": "9 Dec 2026 · zizmor 1.33.1 · gh-actions-lock v0.5.1 · five workflows by Claude Code (Opus 5.5) · moved-tag runs on GitHub-hosted ubuntu-latest",
     "items": [
-      { "value": "18 → 0", "label": "unpinned-uses findings in five agent-written workflows after gh actions-lock" },
-      { "value": "8 of 26", "label": "zizmor findings the lockfile left: token kept on disk, broad permissions, a cache, a trigger" },
-      { "value": "Refused", "label": "the locked job after the action's history was rewritten; the unlocked job ran the new commit" }
+      {
+        "value": "18 → 0",
+        "label": "unpinned-uses findings in five agent-written workflows after gh actions-lock"
+      },
+      {
+        "value": "8 of 26",
+        "label": "zizmor findings the lockfile left: tokens on disk, broad permissions, a cache, a trigger"
+      },
+      {
+        "value": "12 of 12",
+        "label": "locked actions at least one major release behind the latest, as the agent picked them"
+      }
     ]
   },
   "tryInXano": false
