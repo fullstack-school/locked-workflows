@@ -1,1 +1,1 @@
-baseline: both tags on commit A (a8e2ed7)
+move 1: both tags moved forward to commit B (f7d218e), a child of A
