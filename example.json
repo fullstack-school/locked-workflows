@@ -1,0 +1,7 @@
+{
+  "name": "locked-workflows",
+  "title": "What does a GitHub Actions lockfile fix in your agent's workflows?",
+  "article": "https://fullstack.school/github-actions-lockfile/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false
+}

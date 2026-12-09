@@ -1,0 +1,12 @@
+# The moved-tag test, without the lockfile: not onboarded in actions.lock, so the tag resolves when the job starts.
+name: moved-tag (no lockfile)
+on:
+  push:
+    branches: [main]
+    paths: [moved-tag/trigger]
+permissions: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: fullstack-school/moving-tag-action@v1.0.0 # zizmor: ignore[unpinned-uses] the unlocked half of the test

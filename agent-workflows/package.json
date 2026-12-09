@@ -1,0 +1,11 @@
+{
+  "name": "@acme/widgets",
+  "version": "1.4.0",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test",
+    "bench": "node bench/run.js"
+  }
+}
