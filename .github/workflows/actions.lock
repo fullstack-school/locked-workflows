@@ -3,11 +3,13 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/tag-locked.yml':
-        - 'fullstack-school/moving-tag-action@v1.0.0'
+    '.github/workflows/ci.yml': []
+    '.github/workflows/remeasure.yml': []
+    '.github/workflows/workflow-checks.yml':
+        - 'actions/checkout@v4.4.0'
 dependencies:
-    'fullstack-school/moving-tag-action@v1.0.0':
-        ref: 'v1.0.0'
-        commit: 'sha1-a8e2ed70cec96207cd18dd175e4a991e3c24384a'
-        owner_id: 365324136
-        repo_id: 1490551833
+    'actions/checkout@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
+        owner_id: 44036562
+        repo_id: 197814629

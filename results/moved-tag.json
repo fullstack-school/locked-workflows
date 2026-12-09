@@ -1,0 +1,40 @@
+{
+  "action": "fullstack-school/moving-tag-action",
+  "uses": "fullstack-school/moving-tag-action@v1.0.0",
+  "lockedCommit": "a8e2ed70cec96207cd18dd175e4a991e3c24384a",
+  "ranOn": "2026-12-09, GitHub-hosted ubuntu-latest (image ubuntu-26.04, 20261129.15.1)",
+  "moves": [
+    {
+      "name": "baseline",
+      "tagCommit": "a8e2ed70cec96207cd18dd175e4a991e3c24384a",
+      "what": "v1 and v1.0.0 on commit A",
+      "workflowCommit": "53040a73910b5ecffd8c11914d096afdb0743da2",
+      "runs": {
+        "noLockfile": { "id": 48427732299, "conclusion": "success", "ran": "a8e2ed70cec96207cd18dd175e4a991e3c24384a", "output": "moving-tag-action is running commit A, the one you reviewed" },
+        "lockfile": { "id": 48427732100, "conclusion": "success", "ran": "a8e2ed70cec96207cd18dd175e4a991e3c24384a", "output": "moving-tag-action is running commit A, the one you reviewed" }
+      }
+    },
+    {
+      "name": "moved forward",
+      "tagCommit": "f7d218e0131c51e6cff90cee32cb5c60d3f67268",
+      "what": "commit B pushed on top of A; v1 and v1.0.0 force-moved to B",
+      "workflowCommit": "33d86bc13c45cd1e1bf8f4675953abacc7d16115",
+      "runs": {
+        "noLockfile": { "id": 48428970863, "conclusion": "success", "ran": "f7d218e0131c51e6cff90cee32cb5c60d3f67268", "output": "moving-tag-action is running commit B, which nobody reviewed" },
+        "lockfile": { "id": 48428970678, "conclusion": "success", "ran": "a8e2ed70cec96207cd18dd175e4a991e3c24384a", "output": "moving-tag-action is running commit A, the one you reviewed" }
+      },
+      "verify": "✗ Locked commit isn't the tag's commit fullstack-school/moving-tag-action@v1.0.0: tag v1.0.0 points at f7d218e0131c; the lockfile locks a8e2ed70cec9, an older commit in its history (exit 1)"
+    },
+    {
+      "name": "history rewritten",
+      "tagCommit": "a40e7719923d7798a0275267daec873b8a026e64",
+      "what": "orphan commit C with no A in its history; main, v1 and v1.0.0 force-pushed to C",
+      "workflowCommit": "08a8b5032b1dd9eeb51dc04de48193778fce54f8",
+      "runs": {
+        "noLockfile": { "id": 48429033290, "conclusion": "success", "ran": "a40e7719923d7798a0275267daec873b8a026e64", "output": "moving-tag-action is running commit C, from a rewritten history" },
+        "lockfile": { "id": 48429033274, "conclusion": "failure", "ran": null, "output": "Lockfile pin a8e2ed70cec96207cd18dd175e4a991e3c24384a for `fullstack-school/moving-tag-action` does not match ref `v1.0.0`. Ensure the pinned commit exists on the expected branch or tag" }
+      },
+      "verify": "✗ Pinned commit not in upstream history fullstack-school/moving-tag-action@v1.0.0: locked commit a8e2ed70cec9 is not in fullstack-school/moving-tag-action's history: it was force-pushed away, or the lockfile was edited; v1.0.0 currently points at a40e7719923d (exit 1)"
+    }
+  ]
+}

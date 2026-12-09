@@ -3,6 +3,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
     groups: { dev: { dependency-type: development } }
     # @types/node follows the Node major the example runs on (.nvmrc), not the newest.
     ignore:
@@ -11,3 +12,4 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    cooldown: { default-days: 7 }

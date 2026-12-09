@@ -1,0 +1,434 @@
+{
+  "zizmor": "1.33.1",
+  "ghActionsLock": "v0.5.1",
+  "scannedOn": "2026-12-09",
+  "stages": {
+    "written": [
+      {
+        "audit": "dangerous-triggers",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 17,
+        "annotation": "issue_comment is almost always used insecurely"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 51,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 58,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 77,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 95,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/deploy-pages.yml",
+        "line": 21,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "excessive-permissions",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 10,
+        "annotation": "pages: write is overly broad at the workflow level"
+      },
+      {
+        "audit": "excessive-permissions",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 11,
+        "annotation": "id-token: write is overly broad at the workflow level"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 21,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 23,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 35,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 37,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 49,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/docker-publish.yml",
+        "line": 24,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 25,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 28,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 31,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 39,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 51,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/release.yml",
+        "line": 20,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/release.yml",
+        "line": 20,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/release.yml",
+        "line": 24,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "cache-poisoning",
+        "severity": "High",
+        "file": "ws/release.yml",
+        "line": 24,
+        "annotation": "omitting `package-manager-cache` enables caching"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/test.yml",
+        "line": 14,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/test.yml",
+        "line": 14,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/test.yml",
+        "line": 15,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      }
+    ],
+    "locked": [
+      {
+        "audit": "dangerous-triggers",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 17,
+        "annotation": "issue_comment is almost always used insecurely"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/deploy-pages.yml",
+        "line": 21,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "excessive-permissions",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 10,
+        "annotation": "pages: write is overly broad at the workflow level"
+      },
+      {
+        "audit": "excessive-permissions",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 11,
+        "annotation": "id-token: write is overly broad at the workflow level"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/docker-publish.yml",
+        "line": 24,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/release.yml",
+        "line": 20,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "cache-poisoning",
+        "severity": "High",
+        "file": "ws/release.yml",
+        "line": 24,
+        "annotation": "omitting `package-manager-cache` enables caching"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/test.yml",
+        "line": 14,
+        "annotation": "does not set persist-credentials: false"
+      }
+    ],
+    "fixed": [],
+    "narrowed-no-lockfile": [
+      {
+        "audit": "dangerous-triggers",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 17,
+        "annotation": "issue_comment is almost always used insecurely"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 51,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 58,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 77,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/benchmark.yml",
+        "line": 95,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/deploy-pages.yml",
+        "line": 21,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "excessive-permissions",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 10,
+        "annotation": "pages: write is overly broad at the workflow level"
+      },
+      {
+        "audit": "excessive-permissions",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 11,
+        "annotation": "id-token: write is overly broad at the workflow level"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 21,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 23,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 35,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 37,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/deploy-pages.yml",
+        "line": 49,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/docker-publish.yml",
+        "line": 24,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 25,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 28,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 31,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 39,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/docker-publish.yml",
+        "line": 51,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/release.yml",
+        "line": 20,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/release.yml",
+        "line": 20,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/release.yml",
+        "line": 24,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "cache-poisoning",
+        "severity": "High",
+        "file": "ws/release.yml",
+        "line": 24,
+        "annotation": "omitting `package-manager-cache` enables caching"
+      },
+      {
+        "audit": "artipacked",
+        "severity": "Medium",
+        "file": "ws/test.yml",
+        "line": 14,
+        "annotation": "does not set persist-credentials: false"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/test.yml",
+        "line": 14,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      },
+      {
+        "audit": "unpinned-uses",
+        "severity": "High",
+        "file": "ws/test.yml",
+        "line": 15,
+        "annotation": "action is not pinned to a hash (required by blanket policy)"
+      }
+    ]
+  }
+}

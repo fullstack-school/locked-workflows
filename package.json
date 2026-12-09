@@ -2,10 +2,14 @@
   "name": "locked-workflows",
   "private": true,
   "type": "module",
-  "description": "",
+  "description": "What a GitHub Actions lockfile fixes in workflows a coding agent wrote: zizmor before and after, and a moved tag",
   "license": "MIT",
-  "engines": { "node": ">=24.7" },
+  "engines": {
+    "node": ">=24.7"
+  },
   "scripts": {
+    "counts": "node src/counts.ts",
+    "scan": "node src/scan.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check",

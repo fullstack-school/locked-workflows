@@ -1,0 +1,132 @@
+# Comment "/benchmark" on a pull request to run `npm run bench` on that PR's
+# code and get the output back as a PR comment.
+#
+# Security: issue_comment workflows run with the base repo's secrets and a
+# write-capable token, so running PR code here is a classic "pwn request".
+# This workflow guards against that by:
+#   - only reacting to comments from OWNER / MEMBER / COLLABORATOR,
+#   - running the PR code in a job whose token is read-only and is not left
+#     on disk (persist-credentials: false), with no secrets passed in,
+#   - pinning the run to the PR head SHA as it was when the comment arrived,
+#   - posting the comment from a separate job that never checks out or runs
+#     PR code, and never interpolating user-controlled text into shell.
+
+name: Benchmark
+
+on:
+  issue_comment: # zizmor: ignore[dangerous-triggers] only OWNER, MEMBER or COLLABORATOR comments run it, and the PR code gets a read-only token
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: benchmark-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  bench:
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/benchmark') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      sha: ${{ steps.pr.outputs.sha }}
+    steps:
+      - name: Resolve PR head commit
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.issue.number }}
+        run: |
+          sha=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Check out PR code
+        uses: actions/checkout@v4.4.0
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ steps.pr.outputs.sha }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Run benchmark
+        id: bench
+        run: |
+          set +e
+          npm run bench 2>&1 | tee bench-output.txt
+          code=${PIPESTATUS[0]}
+          echo "$code" > bench-exit-code.txt
+          exit "$code"
+
+      - name: Upload output
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: bench-output
+          path: |
+            bench-output.txt
+            bench-exit-code.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+  comment:
+    needs: bench
+    if: always() && needs.bench.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Download output
+        uses: actions/download-artifact@v4.3.0
+        continue-on-error: true
+        with:
+          name: bench-output
+
+      - name: Post comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.issue.number }}
+          SHA: ${{ needs.bench.outputs.sha }}
+          RESULT: ${{ needs.bench.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          code=$(cat bench-exit-code.txt 2>/dev/null || echo "n/a")
+          {
+            if [ "$RESULT" = "success" ]; then
+              echo "### Benchmark results"
+            else
+              echo "### Benchmark failed (exit code: $code)"
+            fi
+            echo
+            echo "Commit: \`${SHA:-unknown}\` · [workflow run]($RUN_URL)"
+            echo
+            if [ -s bench-output.txt ]; then
+              echo '<details open><summary><code>npm run bench</code> output</summary>'
+              echo
+              echo '```'
+              # GitHub comments cap at 65536 chars; keep the tail.
+              tail -c 60000 bench-output.txt | sed 's/```/` ` `/g'
+              echo
+              echo '```'
+              echo '</details>'
+            else
+              echo "No output was captured. See the workflow run for details."
+            fi
+          } > comment.md
+          gh pr comment "$PR" --repo "$REPO" --body-file comment.md

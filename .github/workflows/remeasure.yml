@@ -9,6 +9,6 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: fullstack-school/example-kit/.github/workflows/check.yml@v1
+    uses: fullstack-school/example-kit/.github/workflows/check.yml@5f895c454d8cb1f72e4198a03d34517728b32563 # v1.0.2: actions.lock does not cover reusable workflows
     with:
       mode: remeasure
