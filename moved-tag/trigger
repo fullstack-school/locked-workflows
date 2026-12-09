@@ -1,1 +1,1 @@
-move 1: both tags moved forward to commit B (f7d218e), a child of A
+move 2: main and both tags force-pushed to commit C (a40e771), an orphan with no A in its history
