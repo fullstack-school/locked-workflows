@@ -8,6 +8,6 @@ workflows:
 dependencies:
     'fullstack-school/moving-tag-action@v1.0.0':
         ref: 'v1.0.0'
-        commit: 'sha1-f0d3bf747ca050e2bb09f9febb9b3c94ec541657'
+        commit: 'sha1-a8e2ed70cec96207cd18dd175e4a991e3c24384a'
         owner_id: 365324136
         repo_id: 1490551833
