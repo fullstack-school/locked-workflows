@@ -23,6 +23,7 @@ Scanned on 9 December 2026 with zizmor 1.33.1 and gh-actions-lock v0.5.1; the mo
 
 - The agents referenced 18 actions by tag and pinned none. The lockfile cleared all 18 `unpinned-uses` findings and left the other 8 as they were: 4 checkouts that keep the token on disk, 2 workflow-wide write permissions, 1 setup-node cache in a release job, 1 `issue_comment` trigger.
 - The drop comes from `actions.lock` itself. The same narrowed workflows without it still give 26.
+- The lockfile pins what the agent picked, old majors included: all 12 entries were at least one major release behind on 9 December 2026, `actions/checkout@v4.4.0` against v7.0.1 ([results/latest-releases.json](results/latest-releases.json)).
 - A tag moved forward to an unreviewed commit ran that commit without the lockfile; with it, the job ran the locked commit. After a history rewrite the locked job stopped at "Set up job": `Lockfile pin a8e2ed7… does not match ref v1.0.0`.
 
 ## Run it
@@ -43,7 +44,7 @@ Lock your workflows once (`gh actions-lock`, commit `.github/workflows/actions.l
 
 <!-- include: .github/workflows/workflow-checks.yml#checks -->
 ```yaml
-- uses: actions/checkout@v4.4.0
+- uses: actions/checkout@v7.0.1
   with:
     persist-credentials: false
 - name: Every action is locked and every pin still matches its tag
@@ -84,6 +85,7 @@ The moved-tag workflows ran from `.github/workflows/` at commits `53040a7`, `33d
 - Seven edits and one ignore with a reason take the eight findings left to zero.
 - `actions.lock` lists every action each locked workflow uses, and locking changed only the 18 `uses:` lines (`test/lockfile.test.ts`).
 - The recorded runs: without the lockfile each job ran the tag's commit; with it, the locked commit or nothing (`test/moved-tag.test.ts`).
+- Every action the agents chose was at least one major release behind on the day (`test/releases.test.ts`).
 - A fresh zizmor 1.33.1 scan matches the committed results (`test/rescan.test.ts`, skipped without zizmor).
 
 ## Limits

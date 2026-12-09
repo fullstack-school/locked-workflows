@@ -1,0 +1,78 @@
+{
+  "checkedOn": "2026-12-09",
+  "source": "GitHub REST API, GET /repos/{owner}/{repo}/releases/latest",
+  "actions": [
+    {
+      "action": "actions/checkout",
+      "locked": "v4.4.0",
+      "latest": "v7.0.1",
+      "latestPublished": "2026-07-20"
+    },
+    {
+      "action": "actions/configure-pages",
+      "locked": "v5.0.0",
+      "latest": "v6.0.0",
+      "latestPublished": "2026-03-25"
+    },
+    {
+      "action": "actions/deploy-pages",
+      "locked": "v4.0.5",
+      "latest": "v5.0.1",
+      "latestPublished": "2026-09-01"
+    },
+    {
+      "action": "actions/download-artifact",
+      "locked": "v4.3.0",
+      "latest": "v8.0.2",
+      "latestPublished": "2026-10-07"
+    },
+    {
+      "action": "actions/setup-node",
+      "locked": "v4.4.0",
+      "latest": "v7.2.0",
+      "latestPublished": "2026-12-02"
+    },
+    {
+      "action": "actions/upload-artifact",
+      "locked": "v4",
+      "latest": "v7.0.2",
+      "latestPublished": "2026-10-07"
+    },
+    {
+      "action": "actions/upload-artifact",
+      "locked": "v4.6.2",
+      "latest": "v7.0.2",
+      "latestPublished": "2026-10-07"
+    },
+    {
+      "action": "actions/upload-pages-artifact",
+      "locked": "v3.0.1",
+      "latest": "v5.0.0",
+      "latestPublished": "2026-04-10"
+    },
+    {
+      "action": "docker/build-push-action",
+      "locked": "v6.19.2",
+      "latest": "v7.4.0",
+      "latestPublished": "2026-09-15"
+    },
+    {
+      "action": "docker/login-action",
+      "locked": "v3.7.0",
+      "latest": "v4.8.0",
+      "latestPublished": "2026-11-05"
+    },
+    {
+      "action": "docker/metadata-action",
+      "locked": "v5.10.0",
+      "latest": "v6.2.0",
+      "latestPublished": "2026-07-02"
+    },
+    {
+      "action": "docker/setup-buildx-action",
+      "locked": "v3.12.0",
+      "latest": "v4.4.1",
+      "latestPublished": "2026-09-16"
+    }
+  ]
+}
